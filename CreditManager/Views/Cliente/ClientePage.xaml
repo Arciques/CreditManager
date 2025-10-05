@@ -1,0 +1,114 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:CreditManager.ViewModels"
+             x:Class="CreditManager.Views.Cliente.ClientePage"
+             BackgroundColor="#f5f5f5">
+
+    <!--<ScrollView>-->
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="2*"/>
+        </Grid.RowDefinitions>
+
+        <VerticalStackLayout Grid.Row="0" Padding="15" Spacing="15">
+
+            <!-- Encabezado -->
+            <HorizontalStackLayout VerticalOptions="Center" Spacing="10">
+                <Label Text="Clientes" FontSize="22" FontAttributes="Bold" TextColor="#333" VerticalTextAlignment="Center"/>
+                <Button BackgroundColor="#1e90ff"
+                        CornerRadius="25"
+                        WidthRequest="10"
+                        HeightRequest="10"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"
+                        Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.NuevoClienteCommand}">
+                    <Button.ImageSource>
+                        <FontImageSource Glyph="&#xe145;"
+                                         FontFamily="MaterialIcons"
+                                         Color="White"
+                                         Size="24"/>
+                    </Button.ImageSource>
+                </Button>
+            </HorizontalStackLayout>
+
+            <!-- Search -->
+            <SearchBar Placeholder="Buscar cliente..."
+                       Text="{Binding Filtro, Mode=TwoWay}"
+                       BackgroundColor="#e0e0e0"
+                       TextColor="#333"
+                       PlaceholderColor="#888"
+                       HeightRequest="40"/>
+        </VerticalStackLayout>
+
+        <!-- Lista de clientes -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="15" Spacing="15">
+                <CollectionView  ItemsSource="{Binding Clientes}" VerticalOptions="FillAndExpand" SelectionMode="Single">
+                    <CollectionView.ItemsLayout>
+                        <LinearItemsLayout Orientation="Vertical" ItemSpacing="5" />
+                    </CollectionView.ItemsLayout>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Frame CornerRadius="15" Padding="10" HasShadow="True" Margin="0,0,0,5">
+
+                                <Frame.Triggers>
+                                    <DataTrigger TargetType="Frame"
+                                                 Binding="{Binding Activo}"
+                                                 Value="False">
+                                        <Setter Property="BackgroundColor" Value="LightGray"/>
+                                    </DataTrigger>
+                                </Frame.Triggers>
+
+                                <Frame.BackgroundColor>
+                                    White
+                                </Frame.BackgroundColor>
+
+                                <Grid ColumnDefinitions="*,Auto,Auto">
+                                    <VerticalStackLayout Grid.Column="0" Spacing="3">
+                                        <Label Text="{Binding NombreCompletoCliente}" FontAttributes="Bold" TextColor="#333" FontSize="16"/>
+                                        <Label Text="{Binding Observacion}" FontSize="12" TextColor="#666"/>
+                                    </VerticalStackLayout>
+
+                                    <Button Grid.Column="1" BackgroundColor="#1e90ff" CornerRadius="20" WidthRequest="40" HeightRequest="40"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.VerDetallesCommand}"
+                                        CommandParameter="{Binding}">
+                                        <Button.ImageSource>
+                                            <FontImageSource Glyph="&#xe8f4;"
+                                                         FontFamily="MaterialIcons"
+                                                         Color="White"
+                                                         Size="17"/>
+                                        </Button.ImageSource>
+                                    </Button>
+
+                                    <Button Grid.Column="2" BackgroundColor="#f39c12" CornerRadius="20" WidthRequest="40" HeightRequest="40"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.EditarClienteCommand}"
+                                        CommandParameter="{Binding}">
+                                        <Button.ImageSource>
+                                            <FontImageSource Glyph="&#xe3c9;"
+                                                         FontFamily="MaterialIcons"                                                         
+                                                         Color="White"
+                                                         Size="17"/>
+                                        </Button.ImageSource>
+                                    </Button>
+                                </Grid>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <Grid BackgroundColor="#80000000" IsVisible="{Binding IsLoading}"
+              Grid.RowSpan="2" Grid.ColumnSpan="1">
+            <ActivityIndicator IsRunning="{Binding IsLoading}"
+                       VerticalOptions="Center"
+                       HorizontalOptions="Center"
+                       Color="White"
+                       WidthRequest="60"
+                       HeightRequest="60"/>
+        </Grid>
+    </Grid>
+    <!--</ScrollView>-->
+</ContentPage>

@@ -1,0 +1,138 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" 
+             xmlns:vm="clr-namespace:CreditManager.ViewModels.Credito"
+             x:Class="CreditManager.Views.Credito.CreditoWeekPage"
+             BackgroundColor="#f5f5f5">
+
+    <Grid RowDefinitions="Auto,*,Auto" Margin="10" RowSpacing="10">
+
+        <!-- Navegación de semana -->
+        <Frame CornerRadius="10" BackgroundColor="White" HasShadow="True" Padding="10">
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="15">
+                <Button Command="{Binding SemanaAnteriorCommand}" Style="{StaticResource ActionButtonStyle}">
+                    <Button.ImageSource>
+                        <FontImageSource Glyph="&#xe5e0;" FontFamily="MaterialIcons" Color="Gray" Size="40"/>
+                    </Button.ImageSource>
+                </Button>
+
+                <VerticalStackLayout HorizontalOptions="Center">
+                    <Label Text="{Binding TituloSemana}" FontSize="24" TextColor="Black" HorizontalTextAlignment="Center"/>
+                    <Label Text="{Binding TituloSemanaRango}" FontSize="18" TextColor="Gray" HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+
+                <Button Command="{Binding SemanaSiguienteCommand}" Style="{StaticResource ActionButtonStyle}">
+                    <Button.ImageSource>
+                        <FontImageSource Glyph="&#xe5e1;" FontFamily="MaterialIcons" Color="Gray" Size="40"/>
+                    </Button.ImageSource>
+                </Button>
+
+                <Button Command="{Binding IrAHoyCommand}" BackgroundColor="#2196F3" CornerRadius="20" WidthRequest="40" HeightRequest="40">
+                    <Button.ImageSource>
+                        <FontImageSource Glyph="&#xe8df;" FontFamily="MaterialIcons" Color="White" Size="20"/>
+                    </Button.ImageSource>
+                </Button>
+            </HorizontalStackLayout>
+        </Frame>
+
+        <!-- Tabla de créditos -->
+        <!--<ScrollView Grid.Row="1" Orientation="Horizontal">
+            <StackLayout>-->
+        <Grid Grid.Row="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="2*"/>
+            </Grid.RowDefinitions>
+            <!-- Encabezado -->
+            <Frame Grid.Row="0" BackgroundColor="DodgerBlue" CornerRadius="5" HasShadow="True" Padding="5" Margin="0,0,0,5">
+                <Grid ColumnSpacing="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="2*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <Label Text="ID" Style="{StaticResource HeaderLabelStyle}" Grid.Column="0"/>
+                    <Label Text="Nombre Cliente" Style="{StaticResource HeaderLabelStyle}" Grid.Column="1"/>
+                    <Label Text="Monto Otorgado" Style="{StaticResource HeaderLabelStyle}" Grid.Column="2"/>
+                    <Label Text="Monto a Cobrar" Style="{StaticResource HeaderLabelStyle}" Grid.Column="3"/>
+                    <Label Text="Pago de la Semana" Style="{StaticResource HeaderLabelStyle}" Grid.Column="4"/>
+                    <Label Text="Periodicidad" Style="{StaticResource HeaderLabelStyle}" Grid.Column="5"/>
+                    <Label Text="Fecha Compromiso" Style="{StaticResource HeaderLabelStyle}" Grid.Column="6"/>
+                    <Label Text="Por Cobrar" Style="{StaticResource HeaderLabelStyle}" Grid.Column="7"/>
+                    <Label Text="Estatus" Style="{StaticResource HeaderLabelStyle}" Grid.Column="8"/>
+                    <Label Text="Acciones" Style="{StaticResource HeaderLabelStyle}" Grid.Column="9"/>
+                </Grid>
+            </Frame>
+
+            <!-- Datos -->
+            <CollectionView Grid.Row="1" ItemsSource="{Binding CreditosVM}" SelectionMode="Single">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame CornerRadius="5" Margin="5" HasShadow="True" Padding="5" BackgroundColor="White">
+                            <Grid ColumnSpacing="10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="2*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+
+                                <Label Text="{Binding CreditoID}" Style="{StaticResource DataLabelStyle}" Grid.Column="0"/>
+                                <Label Text="{Binding NombreCompletoCliente}" Style="{StaticResource DataLabelStyle}" Grid.Column="1"/>
+                                <Label Text="{Binding Monto, StringFormat='{}{0:C}'}" Style="{StaticResource DataLabelStyle}" Grid.Column="2"/>
+                                <Label Text="{Binding MontoACobrar, StringFormat='{}{0:C}'}" Style="{StaticResource DataLabelStyle}" Grid.Column="3"/>
+                                <Label Text="{Binding PagoDeLaSemana, StringFormat='{}{0:C}'}" Style="{StaticResource DataLabelStyle}" Grid.Column="4"/>
+                                <Label Text="{Binding PeriodoPago}" Style="{StaticResource DataLabelStyle}" Grid.Column="5"/>
+                                <Label Text="{Binding FechaCompromiso, StringFormat='{0:dd-MM-yyyy}'}" Grid.Column="6" Style="{StaticResource DataLabelStyle}"/>
+                                <Label Text="{Binding PorCobrar, StringFormat='{}{0:C}'}" Style="{StaticResource DataLabelStyle}" Grid.Column="7"/>
+                                <Label Text="{Binding EstatusSemanaActual}" Style="{StaticResource DataLabelStyle}" Grid.Column="8">
+                                    <Label.Triggers>
+                                        <DataTrigger TargetType="Label" Binding="{Binding EstatusSemanaActual}" Value="Pagado">
+                                            <Setter Property="TextColor" Value="Green"/>
+                                        </DataTrigger>
+                                        <DataTrigger TargetType="Label" Binding="{Binding EstatusSemanaActual}" Value="Pendiente">
+                                            <Setter Property="TextColor" Value="DarkOrange"/>
+                                        </DataTrigger>
+                                    </Label.Triggers>
+                                </Label>
+                                <Button Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.RegistrarPagoCommand}"
+                                            CommandParameter="{Binding}" Grid.Column="9" Style="{StaticResource ActionButtonStyle}">
+                                    <Button.ImageSource>
+                                        <FontImageSource Glyph="&#xef63;" FontFamily="MaterialIcons" Color="DarkGreen" Size="20"/>
+                                    </Button.ImageSource>
+                                </Button>
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Grid>
+        <!--</StackLayout>
+        </ScrollView>-->
+
+        <!-- Totales -->
+        <HorizontalStackLayout Grid.Row="2" Spacing="15" HorizontalOptions="Center">
+            <Frame CornerRadius="5" BackgroundColor="DarkOrange" Padding="10" HasShadow="True">
+                <Label Text="{Binding TotalCobroSemana, StringFormat='TOTAL A COBRAR EN LA SEMANA: {0:C}'}" TextColor="Black" FontAttributes="Bold"/>
+            </Frame>
+            <Frame CornerRadius="5" BackgroundColor="#b5e6a2" Padding="10" HasShadow="True">
+                <Label Text="{Binding TotalCobradoSemana, StringFormat='TOTAL COBRADO EN LA SEMANA: {0:C}'}" TextColor="Black" FontAttributes="Bold"/>
+            </Frame>
+        </HorizontalStackLayout>
+
+    </Grid>
+</ContentPage>

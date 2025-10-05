@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="CreditManager.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:CreditManager"
+    xmlns:viewsCredito="clr-namespace:CreditManager.Views.Credito"
+    xmlns:viewsCliente="clr-namespace:CreditManager.Views.Cliente"
+    xmlns:viewsConfiguracion="clr-namespace:CreditManager.Views.Configuracion"
+    Shell.FlyoutBackgroundColor="#2196F3"
+    Shell.TitleColor="#2196F3"
+    Shell.UnselectedColor="#555"
+    Shell.FlyoutItemIsVisible="True"
+    Shell.NavBarIsVisible="False">
+
+    <!-- 🔹 HEADER -->
+    <Shell.FlyoutHeader>
+        <Grid Padding="20" BackgroundColor="White">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Imagen de la App -->
+            <Image Source="logo02.png"
+                WidthRequest="40" 
+               HeightRequest="40" 
+               VerticalOptions="Center" 
+               Margin="0,0,10,0"/>
+
+            <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                <!-- Título -->
+                <Label Text="Credit Manager"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   TextColor="#2196F3"/>
+
+                <!-- Label que muestra el usuario -->
+                <Label Text="{Binding UsuarioNombre}"
+                       FontSize="14"
+                       TextColor="#2196F3">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding UserConfigCommand}" />
+                    </Label.GestureRecognizers>
+                </Label>
+            </VerticalStackLayout>
+        </Grid>
+    </Shell.FlyoutHeader>
+
+    <!-- 🔹 SECCIÓN CRÉDITOS -->
+    <FlyoutItem Title="Créditos">
+
+        <FlyoutItem.Icon>
+            <FontImageSource Glyph="&#xe8d2;"
+                FontFamily="MaterialIcons"
+                         Color="White"
+                         Size="20"/>
+        </FlyoutItem.Icon>
+
+        <ShellContent Title="Histórico"
+                      Route="CreditoRecordPage"
+                      ContentTemplate="{DataTemplate viewsCredito:CreditoRecordPage}">
+            <ShellContent.Icon>
+                <FontImageSource Glyph="&#xe889;"
+                    FontFamily="MaterialIcons"
+                                 Color="#2196F3"/>
+            </ShellContent.Icon>
+        </ShellContent>
+
+        <ShellContent Title="Vigentes"
+                      Route="CreditoCurrentPage"
+                      ContentTemplate="{DataTemplate viewsCredito:CreditoCurrentPage}">
+            <ShellContent.Icon>
+                <FontImageSource Glyph="&#xe850;"
+                    FontFamily="MaterialIcons"
+                                 Color="#2196F3"/>
+            </ShellContent.Icon>
+        </ShellContent>
+
+        <ShellContent Title="Resumen Semanal"
+                      Route="CreditoWeekPage"
+                      ContentTemplate="{DataTemplate viewsCredito:CreditoWeekPage}">
+            <ShellContent.Icon>
+                <FontImageSource Glyph="&#xe8df;" 
+                    FontFamily="MaterialIcons"
+                                 Color="#2196F3"/>
+            </ShellContent.Icon>
+        </ShellContent>
+
+        <ShellContent Title="Nuevo Crédito" 
+                      Route="CreditoFormPage" 
+                      ContentTemplate="{DataTemplate viewsCredito:CreditoFormPage}">
+            <ShellContent.Icon>
+                <FontImageSource Glyph="&#xe145;"
+                    FontFamily="MaterialIcons"
+                                 Color="#2196F3"/>
+            </ShellContent.Icon>
+        </ShellContent>
+    </FlyoutItem>
+
+    <!-- 🔹 SECCIÓN CLIENTES -->
+    <FlyoutItem Title="Clientes">
+
+        <FlyoutItem.Icon>
+            <FontImageSource Glyph="&#xe7ef;"
+                             FontFamily="MaterialIcons"
+                             Color="White"
+                             Size="20"/>
+        </FlyoutItem.Icon>
+
+        <ShellContent Title="Gestión de Clientes"
+                      Route="ClientePage" 
+                      ContentTemplate="{DataTemplate viewsCliente:ClientePage}">
+            <ShellContent.Icon>
+                <FontImageSource Glyph="&#xe7ff;"
+                    FontFamily="MaterialIcons"
+                                 Color="#2196F3"/>
+            </ShellContent.Icon>
+        </ShellContent>
+    </FlyoutItem>
+
+    <!-- 🔹 SECCIÓN CONFIGURACION -->
+    <FlyoutItem Title="Configuracion">
+
+        <FlyoutItem.Icon>
+            <FontImageSource Glyph="&#xe8b8;"
+                          FontFamily="MaterialIcons"
+                          Color="White"
+                          Size="20"/>
+        </FlyoutItem.Icon>
+
+        <!--<ShellContent Title="Manejor de Usuarios"
+                   Route="UserPage" 
+                   ContentTemplate="{DataTemplate viewsConfiguracion:UserPage}">
+            <ShellContent.Icon>
+                <FontImageSource Glyph="&#xe853;"
+                 FontFamily="MaterialIcons"
+                              Color="#2196F3"/>
+            </ShellContent.Icon>
+        </ShellContent>-->
+
+        <ShellContent Title="Importar/Exportar"
+               Route="DataManagementPage"
+               ContentTemplate="{DataTemplate viewsConfiguracion:DataManagementPage}">
+            <ShellContent.Icon>
+                <FontImageSource Glyph="&#xebbd;"
+                                 FontFamily="MaterialIcons"
+                                 Color="#2196F3"/>
+            </ShellContent.Icon>
+        </ShellContent>
+    </FlyoutItem>
+
+    <!-- 🔹 FOOTER -->
+    <Shell.FlyoutFooter>
+        <StackLayout Padding="10" BackgroundColor="#2196F3">
+            <Button Text="Cerrar sesión"
+                    FontAttributes="Bold"
+                    BackgroundColor="Transparent"
+                    TextColor="White"
+                    HorizontalOptions="FillAndExpand"
+                    Clicked="OnCerrarSesionClicked"
+                    ContentLayout="Left,10">
+                <Button.ImageSource>
+                    <FontImageSource Glyph="&#xe9ba;"
+                        FontFamily="MaterialIcons"
+                                     Color="White"
+                                     Size="20"/>
+                </Button.ImageSource>
+            </Button>
+        </StackLayout>
+    </Shell.FlyoutFooter>
+</Shell>

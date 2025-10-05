@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:CreditManager.ViewModels.Credito"
+             x:Class="CreditManager.Views.Credito.CreditoCurrentPage"
+             BackgroundColor="White">
+
+    <Grid RowDefinitions="*,Auto" Margin="10" RowSpacing="10">
+
+        <!-- Navegación de semana --><!--
+        <Frame CornerRadius="10" BackgroundColor="White" HasShadow="True" Padding="10">
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="15">
+                <Button Command="{Binding SemanaAnteriorCommand}" Style="{StaticResource ActionButtonStyle}">
+                    <Button.ImageSource>
+                        <FontImageSource Glyph="&#xe5e0;" FontFamily="MaterialIcons" Color="Gray" Size="40"/>
+                    </Button.ImageSource>
+                </Button>
+
+                <VerticalStackLayout HorizontalOptions="Center">
+                    <Label Text="{Binding TituloSemana}" FontSize="24" TextColor="Black" HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+
+                <Button Command="{Binding SemanaSiguienteCommand}" Style="{StaticResource ActionButtonStyle}">
+                    <Button.ImageSource>
+                        <FontImageSource Glyph="&#xe5e1;" FontFamily="MaterialIcons" Color="Gray" Size="40"/>
+                    </Button.ImageSource>
+                </Button>
+
+                <Button Command="{Binding IrAHoyCommand}" BackgroundColor="#2196F3" CornerRadius="20" WidthRequest="40" HeightRequest="40">
+                    <Button.ImageSource>
+                        <FontImageSource Glyph="&#xe8df;" FontFamily="MaterialIcons" Color="White" Size="20"/>
+                    </Button.ImageSource>
+                </Button>
+            </HorizontalStackLayout>
+        </Frame>-->
+
+        <!-- Tabla de Créditos -->
+        <!--<ScrollView Grid.Row="1" Orientation="Vertical">-->
+        <!--<StackLayout>-->
+
+        <Grid Grid.Row="0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="2*"/>
+            </Grid.RowDefinitions>
+
+
+            <!-- Encabezado -->
+            <Frame Grid.Row="0" BackgroundColor="DodgerBlue" CornerRadius="5" HasShadow="True" Padding="5" Margin="0,0,0,5">
+                <Grid ColumnSpacing="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="2*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Label Text="ID" Style="{StaticResource HeaderLabelStyle}" Grid.Column="0"/>
+                    <Label Text="Nombre Cliente" Style="{StaticResource HeaderLabelStyle}" Grid.Column="1"/>
+                    <Label Text="Monto Otorgado" Style="{StaticResource HeaderLabelStyle}" Grid.Column="2"/>
+                    <Label Text="Monto a Cobrar" Style="{StaticResource HeaderLabelStyle}" Grid.Column="3"/>
+                    <Label Text="Fecha de Inicio" Style="{StaticResource HeaderLabelStyle}" Grid.Column="4"/>
+                    <Label Text="Fecha Termino" Style="{StaticResource HeaderLabelStyle}" Grid.Column="5"/>
+                    <Label Text="Pagos Faltantes" Style="{StaticResource HeaderLabelStyle}" Grid.Column="6"/>
+                    <Label Text="Periodicidad" Style="{StaticResource HeaderLabelStyle}" Grid.Column="7"/>
+                    <Label Text="Por Cobrar" Style="{StaticResource HeaderLabelStyle}" Grid.Column="8"/>
+                    <Label Text="Utilidades" Style="{StaticResource HeaderLabelStyle}" Grid.Column="9"/>
+                    <Label Text="Capital" Style="{StaticResource HeaderLabelStyle}" Grid.Column="10"/>
+                    <Label Text="Acciones" Style="{StaticResource HeaderLabelStyle}" Grid.Column="11"/>
+                </Grid>
+            </Frame>
+
+            <!-- Filas -->
+            <CollectionView Grid.Row="1" ItemsSource="{Binding CreditosVM}" SelectionMode="Single">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame CornerRadius="5" Padding="5" Margin="0,0,0,5" HasShadow="True" BackgroundColor="White">
+                            <Grid ColumnSpacing="10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="2*"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <VisualStateManager.VisualStateGroups>
+                                    <VisualStateGroup Name="CommonStates">
+                                        <VisualState Name="Normal">
+                                            <VisualState.Setters>
+                                                <Setter Property="BackgroundColor" Value="White"/>
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState Name="Selected">
+                                            <VisualState.Setters>
+                                                <Setter Property="BackgroundColor" Value="MediumPurple"/>
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                    </VisualStateGroup>
+                                </VisualStateManager.VisualStateGroups>
+
+                                <Label Text="{Binding CreditoID}" Grid.Column="0" Style="{StaticResource DataLabelStyle}"/>
+                                <Label Text="{Binding NombreCompletoCliente}" Grid.Column="1" Style="{StaticResource DataLabelStyle}"/>
+                                <Label Text="{Binding Monto, StringFormat='{}{0:C}'}" Grid.Column="2" Style="{StaticResource DataLabelStyle}"/>
+                                <Label Text="{Binding MontoACobrar, StringFormat='{}{0:C}'}" Grid.Column="3" Style="{StaticResource DataLabelStyle}"/>
+                                <Label Text="{Binding FechaInicio, StringFormat='{0:dd-MM-yyyy}'}" Grid.Column="4" Style="{StaticResource DataLabelStyle}"/>
+                                <Label Text="{Binding FechaFinal, StringFormat='{0:dd-MM-yyyy}'}" Grid.Column="5" Style="{StaticResource DataLabelStyle}"/>
+                                <Label Text="{Binding PagosFaltantes}" Grid.Column="6" Style="{StaticResource DataLabelStyle}"/>
+                                <Label Text="{Binding PeriodoPago}" Grid.Column="7" Style="{StaticResource DataLabelStyle}"/>
+                                <Label Text="{Binding PorCobrar, StringFormat='{}{0:C}'}" Grid.Column="8" Style="{StaticResource DataLabelStyle}"/>
+                                <Label Text="{Binding UtilidadCredito, StringFormat='{}{0:C}'}" Grid.Column="9" Style="{StaticResource DataLabelStyle}"/>
+                                <Label Text="{Binding CapitalCredito, StringFormat='{}{0:C}'}" Grid.Column="10" Style="{StaticResource DataLabelStyle}"/>
+                                <HorizontalStackLayout Grid.Column="11">
+                                    <Button BackgroundColor="Transparent" Padding="0" Margin="0"
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.RegistrarPagosCommand}"
+                                                CommandParameter="{Binding}">
+                                        <Button.ImageSource>
+                                            <FontImageSource Glyph="&#xef63;" FontFamily="MaterialIcons" Color="Blue" Size="20"/>
+                                        </Button.ImageSource>
+                                    </Button>
+                                </HorizontalStackLayout>
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Grid>
+        <!--</StackLayout>-->
+        <!--</ScrollView>-->
+
+        <!-- Totales -->
+        <StackLayout Grid.Row="2" Spacing="5" Padding="10" BackgroundColor="White">
+            <Grid ColumnSpacing="10" RowSpacing="5">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="2*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Ejemplo de totales con Frame y estilo -->
+                <Frame Grid.Column="0" Grid.ColumnSpan="2" BackgroundColor="#f1a983" CornerRadius="5" HasShadow="True" Padding="10">
+                    <HorizontalStackLayout Spacing="10">
+                        <Label Text="TOTAL DE CAPITAL ENTREGADO:" TextColor="Black"/>
+                    </HorizontalStackLayout>
+                </Frame>
+
+                <Frame Grid.Column="2" BackgroundColor="#f1a983" CornerRadius="5" HasShadow="True" Padding="10">
+                    <Label Text="{Binding TotalCapitalEntregado, StringFormat='{}{0:C}'}" HorizontalOptions="Center" FontSize="Caption" TextColor="Black"/>
+                </Frame>
+
+                <Frame Grid.Column="3" BackgroundColor="#f1a983" CornerRadius="5" HasShadow="True" Padding="10">
+                    <Label Text="{Binding TotalCapitalEntregado_Interes, StringFormat='{}{0:C}'}" FontSize="Caption" HorizontalOptions="Center" TextColor="Black"/>
+                </Frame>
+
+                <Frame Grid.Column="5" Grid.ColumnSpan="3" BackgroundColor="#f1a983" CornerRadius="5" HasShadow="True" Padding="10">
+                    <Label Text="TOTAL POR COBRAR CON INTERESES: " HorizontalOptions="Center" TextColor="Black"/>
+                </Frame>
+
+                <Frame Grid.Column="8" Grid.ColumnSpan="1" BackgroundColor="#f1a983" CornerRadius="5" HasShadow="True" Padding="10">
+                    <Label Text="{Binding TotalPorCobrarConInteres, StringFormat='{}{0:C}'}" HorizontalOptions="Center" FontSize="Caption" TextColor="Black"/>
+                </Frame>
+
+                <Frame Grid.Column="9" BackgroundColor="#f1a983" CornerRadius="5" HasShadow="True" Padding="10">
+                    <Label Text="{Binding TotalUtilidadCredito, StringFormat='{}{0:C}'}" HorizontalOptions="Center" FontSize="Caption" TextColor="Black"/>
+                </Frame>
+
+                <Frame Grid.Column="10" BackgroundColor="#f1a983" CornerRadius="5" HasShadow="True" Padding="10">
+                    <Label Text="{Binding TotalCapitalCredito, StringFormat='{}{0:C}'}" HorizontalOptions="Center" FontSize="Caption" TextColor="Black"/>
+                </Frame>
+
+            </Grid>
+        </StackLayout>
+
+    </Grid>
+</ContentPage>

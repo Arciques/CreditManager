@@ -1,0 +1,97 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/28.1.2 Chrome/138.0.7204.243 Electron/37.4.0 Safari/537.36" version="28.1.2">
+  <diagram name="Página-1" id="QMP1yQvEu0R_34TZSxjD">
+    <mxGraphModel dx="898" dy="494" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="pQhJzitQCpgNFFSDAfGo-11" value="" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="90" y="140" width="640" height="360" as="geometry" />
+        </mxCell>
+        <mxCell id="pQhJzitQCpgNFFSDAfGo-1" value="" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="225" y="285" width="150" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="pQhJzitQCpgNFFSDAfGo-2" value="Monto del Credito" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="100" y="280" width="120" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="pQhJzitQCpgNFFSDAfGo-4" value="" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="225" y="325" width="150" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="pQhJzitQCpgNFFSDAfGo-5" value="Periodo de los Pagos" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="90" y="405" width="140" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="pQhJzitQCpgNFFSDAfGo-6" value="" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="225" y="245" width="150" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="pQhJzitQCpgNFFSDAfGo-7" value="Cliente" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="130" y="240" width="60" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="pQhJzitQCpgNFFSDAfGo-9" value="" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="225" y="365" width="150" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="pQhJzitQCpgNFFSDAfGo-10" value="Plazos (en Meses)" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="100" y="360" width="120" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="pQhJzitQCpgNFFSDAfGo-12" value="" style="endArrow=none;dashed=1;html=1;dashPattern=1 3;strokeWidth=2;rounded=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" target="pQhJzitQCpgNFFSDAfGo-11" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="410" y="500" as="sourcePoint" />
+            <mxPoint x="440" y="210" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pQhJzitQCpgNFFSDAfGo-13" value="" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="430" y="240" width="110" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="pQhJzitQCpgNFFSDAfGo-15" value="Datos del Credito" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="180" y="180" width="120" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="pQhJzitQCpgNFFSDAfGo-16" value="Simulacion del Credito" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="490" y="170" width="140" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="pQhJzitQCpgNFFSDAfGo-17" value="" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="550" y="240" width="170" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="pQhJzitQCpgNFFSDAfGo-18" value="Monto Otorgado" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="430" y="210" width="110" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="pQhJzitQCpgNFFSDAfGo-19" value="Monto con Interes Calculado" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="545" y="210" width="180" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="pQhJzitQCpgNFFSDAfGo-20" value="Pago por Periodo" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="555" y="270" width="120" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="pQhJzitQCpgNFFSDAfGo-22" value="" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="430" y="300" width="110" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="pQhJzitQCpgNFFSDAfGo-23" value="" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="225" y="410" width="150" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="pQhJzitQCpgNFFSDAfGo-24" value="Interes" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="130" y="320" width="60" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="pQhJzitQCpgNFFSDAfGo-25" value="" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="555" y="300" width="155" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="pQhJzitQCpgNFFSDAfGo-26" value="Cantidad de Pagos" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="420" y="270" width="130" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="pQhJzitQCpgNFFSDAfGo-29" value="" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="225" y="450" width="150" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="pQhJzitQCpgNFFSDAfGo-30" value="Fecha de Incio" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="110" y="445" width="100" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="pQhJzitQCpgNFFSDAfGo-31" value="Simulacion del Pagos" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="490" y="335" width="140" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="pQhJzitQCpgNFFSDAfGo-32" value="Pago 01 .- El {Fecha} por {PagoxPreriodo}" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="430" y="365" width="250" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="pQhJzitQCpgNFFSDAfGo-33" value="Pago 02 .- El {Fecha} por {PagoxPreriodo}" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="430" y="395" width="250" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="pQhJzitQCpgNFFSDAfGo-34" value="Pago 03 .- El {Fecha} por {PagoxPreriodo}" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="430" y="425" width="250" height="30" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

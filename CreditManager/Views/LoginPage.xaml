@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:CreditManager.ViewModels"
+             x:Class="CreditManager.Views.LoginPage"
+             BackgroundColor="#80000000" 
+             NavigationPage.HasNavigationBar="False">
+
+    <Grid RowDefinitions="Auto,*,Auto">
+        <!-- Parte central: Frame con login -->
+        <Frame Grid.Row="1"
+               WidthRequest="350"
+               HeightRequest="450"
+               BackgroundColor="#f0f0f0"
+               CornerRadius="25"
+               Padding="25"
+               VerticalOptions="Center"
+               HorizontalOptions="Center"
+               HasShadow="True">
+
+            <VerticalStackLayout Spacing="20">
+
+                <!-- Título -->
+                <Label Text="Bienvenido"
+                       FontSize="28"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center"
+                       TextColor="#1e90ff"/>
+
+                <!-- Usuario -->
+                <HorizontalStackLayout VerticalOptions="Center"
+                                       HorizontalOptions="FillAndExpand"
+                                       Spacing="10">
+                    <Label Text="&#xe7fd;" FontFamily="MaterialIcons"
+                           FontSize="24"
+                           TextColor="#1e90ff"
+                           VerticalOptions="Center"/>
+                    <Entry Placeholder="Usuario" 
+                           Text="{Binding Usuario}" 
+                           HorizontalOptions="FillAndExpand" 
+                           TextColor="Black"  
+                           VerticalOptions="Center"
+                           WidthRequest="200"/>
+                </HorizontalStackLayout>
+
+                <!-- Contraseña -->
+                <HorizontalStackLayout VerticalOptions="Center"
+                                       HorizontalOptions="FillAndExpand"
+                                       Spacing="10">
+                    <Label Text="&#xe897;" FontFamily="MaterialIcons"
+                           FontSize="24"
+                           TextColor="#1e90ff"
+                           VerticalOptions="Center"/>
+
+                    <Grid ColumnDefinitions="*,40"
+                          HorizontalOptions="FillAndExpand"
+                          VerticalOptions="Center">
+
+                        <!-- Entry -->
+                        <Entry x:Name="PasswordEntry" 
+                               Grid.Column="0"
+                               Placeholder="Contraseña" 
+                               Text="{Binding Contrasena}" 
+                               IsPassword="True" 
+                               TextColor="Black"  
+                               VerticalOptions="Center"
+                               WidthRequest="200"/>
+
+                        <!-- Botón ojo -->
+                        <Button x:Name="TogglePasswordButton"
+                                Grid.Column="1"
+                                BackgroundColor="Transparent"
+                                Padding="0"
+                                Margin="0"
+                                Clicked="OnTogglePasswordClicked">
+                            <Button.ImageSource>
+                                <FontImageSource x:Name="EyeIcon"
+                                                 Glyph="&#xe8f5;"
+                                                 FontFamily="MaterialIcons"
+                                                 Color="Gray"
+                                                 Size="20"/>
+                            </Button.ImageSource>
+                        </Button>
+                    </Grid>
+                </HorizontalStackLayout>
+
+                <!-- Botón Ingresar -->
+                <Button Text="Ingresar"
+                        Command="{Binding IniciarSesionCommand}"
+                        BackgroundColor="#1e90ff"
+                        TextColor="White"
+                        FontSize="18"
+                        CornerRadius="20"
+                        HeightRequest="50"/>
+
+                <!-- Mensaje opcional -->
+                <Label Text="{Binding MensajeError}" 
+                       TextColor="Red" 
+                       FontAttributes="Bold" 
+                       HorizontalOptions="Center"/>
+            </VerticalStackLayout>
+        </Frame>
+
+        <!-- 🔹 Texto de versión en la parte inferior -->
+        <Label Grid.Row="2"
+               Text="{Binding VersionApp}"
+               FontSize="12"
+               TextColor="Gray"
+               HorizontalOptions="Center"
+               Margin="0,10"/>
+    </Grid>
+</ContentPage>

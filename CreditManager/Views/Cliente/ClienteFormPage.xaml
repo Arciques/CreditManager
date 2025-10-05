@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<toolkit:Popup xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:vm="clr-namespace:CreditManager.ViewModels"
+             x:Class="CreditManager.Views.Cliente.ClienteFormPage">
+
+
+    <Frame WidthRequest="500"
+           HeightRequest="500"
+           BackgroundColor="White"
+           CornerRadius="20"
+           Padding="20"
+           VerticalOptions="Center"
+           HorizontalOptions="Center"
+           HasShadow="True">
+        <ScrollView>
+            <Grid RowSpacing="10" ColumnSpacing="10">
+                <!-- Define dos columnas -->
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Título ocupando las dos columnas -->
+                <Label Text="Nuevo Cliente"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   TextColor="Black"
+                   HorizontalOptions="Center"
+                   Grid.ColumnSpan="2"/>
+
+                <!-- Fila 1 -->
+                <Entry Placeholder="Nombre(s)" Text="{Binding Nombre}" Grid.Row="1" Grid.Column="0" TextColor="Black" TextChanged="Name_TextChanged"/>
+                <Entry Placeholder="Apellido Paterno" Text="{Binding ApellidoPaterno}" Grid.Row="1" Grid.Column="1" TextColor="Black" TextChanged="Name_TextChanged"/>
+
+                <!-- Fila 2 -->
+                <Entry Placeholder="Apellido Materno" Text="{Binding ApellidoMaterno}" Grid.Row="2" Grid.Column="0" TextColor="Black" TextChanged="Name_TextChanged"/>
+                <Entry Placeholder="Correo" Text="{Binding Correo}" Grid.Row="2" Grid.Column="1" TextColor="Black"/>
+
+                <!-- Fila 3 -->
+                <Entry Placeholder="RFC" Text="{Binding Rfc}" Grid.Row="3" Grid.Column="0" TextColor="Black" TextChanged="RfcEntry_TextChanged" MaxLength="13"/>
+                <Entry Placeholder="CURP" Text="{Binding Curp}" Grid.Row="3" Grid.Column="1" TextColor="Black" TextChanged="CurpEntry_TextChanged" MaxLength="18"/>
+
+                <!-- Fila 4 -->
+                <Entry Placeholder="Teléfono" Text="{Binding Telefono}" Grid.Row="4" Grid.Column="0" TextColor="Black"/>
+                <Entry Placeholder="Calle" Text="{Binding Calle}" Grid.Row="4" Grid.Column="1" TextColor="Black"/>
+
+                <!-- Fila 5 -->
+                <Entry Placeholder="Número Exterior" Text="{Binding NumeroExterior}" Grid.Row="5" Grid.Column="0" TextColor="Black"/>
+                <Entry Placeholder="Número Interior" Text="{Binding NumeroInterior}" Grid.Row="5" Grid.Column="1" TextColor="Black"/>
+
+                <!-- Fila 6 -->
+                <Entry Placeholder="Código Postal" Text="{Binding CodigoPostal}" Grid.Row="6" Grid.Column="0" TextColor="Black"/>
+                <Entry Placeholder="Colonia" Text="{Binding Colonia}" Grid.Row="6" Grid.Column="1" TextColor="Black" TextChanged="Name_TextChanged"/>
+
+                <!-- Fila 7 -->
+                <Entry Placeholder="Ciudad" Text="{Binding Ciudad}" Grid.Row="7" Grid.Column="0" TextColor="Black" TextChanged="Name_TextChanged"/>
+                <Entry Placeholder="Estado" Text="{Binding Estado}" Grid.Row="7" Grid.Column="1" TextColor="Black" TextChanged="Name_TextChanged"/>
+
+                <Editor Placeholder="Observaciones (maximo 100 caracteres)." Text="{Binding Observacion, Mode=TwoWay}" Grid.Row="8" Grid.Column="0" Grid.ColumnSpan="2" TextColor="Black" AutoSize="TextChanges" HeightRequest="100"  MaxLength="100" />
+
+
+                <!-- Fila 8: botones -->
+                <Button Text="Guardar"
+                    BackgroundColor="DodgerBlue"
+                    TextColor="White"
+                    Grid.Row="9" Grid.Column="0"
+                    Command="{Binding CrearClienteCommand}"/>
+
+                <Button Text="Cancelar"
+                    Clicked="OnCancelarClicked"
+                    BackgroundColor="LightGray"
+                    Grid.Row="10" Grid.Column="1"/>
+            </Grid>
+        </ScrollView>
+    </Frame>
+</toolkit:Popup>

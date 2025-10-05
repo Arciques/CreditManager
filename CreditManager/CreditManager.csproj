@@ -1,0 +1,199 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFrameworks>net9.0-android;net9.0-ios;net9.0-maccatalyst</TargetFrameworks>
+		<TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">$(TargetFrameworks);net9.0-windows10.0.19041.0</TargetFrameworks>
+		<!-- Uncomment to also build the tizen app. You will need to install tizen by following this: https://github.com/Samsung/Tizen.NET -->
+		<!-- <TargetFrameworks>$(TargetFrameworks);net9.0-tizen</TargetFrameworks> -->
+
+		<!-- Note for MacCatalyst:
+		The default runtime is maccatalyst-x64, except in Release config, in which case the default is maccatalyst-x64;maccatalyst-arm64.
+		When specifying both architectures, use the plural <RuntimeIdentifiers> instead of the singular <RuntimeIdentifier>.
+		The Mac App Store will NOT accept apps with ONLY maccatalyst-arm64 indicated;
+		either BOTH runtimes must be indicated or ONLY macatalyst-x64. -->
+		<!-- For example: <RuntimeIdentifiers>maccatalyst-x64;maccatalyst-arm64</RuntimeIdentifiers> -->
+
+		<OutputType>Exe</OutputType>
+		<RootNamespace>CreditManager</RootNamespace>
+		<UseMaui>true</UseMaui>
+		<SingleProject>true</SingleProject>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+
+		<!-- Display name -->
+		<ApplicationTitle>CreditManager</ApplicationTitle>
+
+		<!-- App Identifier -->
+		<ApplicationId>com.companyname.creditmanager</ApplicationId>
+
+		<!-- Versions -->
+		<ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+		<ApplicationVersion>1</ApplicationVersion>
+
+		<!-- To develop, package, and publish an app to the Microsoft Store, see: https://aka.ms/MauiTemplateUnpackaged -->
+		<WindowsPackageType>None</WindowsPackageType>
+
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">15.0</SupportedOSPlatformVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">21.0</SupportedOSPlatformVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</SupportedOSPlatformVersion>
+		<TargetPlatformMinVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</TargetPlatformMinVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'tizen'">6.5</SupportedOSPlatformVersion>
+		<DefaultLanguage>es</DefaultLanguage>
+		
+		<PublishTrimmed>false</PublishTrimmed>
+		<UseInterpreter>true</UseInterpreter>
+		
+	</PropertyGroup>
+
+	<ItemGroup>
+		<!-- App Icon -->
+		<MauiIcon Include="Resources\AppIcon\logoapp2.png" />
+
+		<!-- Splash Screen -->
+		<MauiSplashScreen Include="Resources\Splash\logoapp2.png" Color="#FFFFFF" BaseSize="128,128" />
+
+
+		<!-- Images -->
+		<MauiImage Include="Resources\Images\*" />
+		<MauiImage Update="Resources\Images\dotnet_bot.png" Resize="True" BaseSize="300,185" />
+
+		<!-- Custom Fonts -->
+		<MauiFont Include="Resources\Fonts\*" />
+
+		<!-- Raw Assets (also remove the "Resources\Raw" prefix) -->
+		<MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <AndroidResource Remove="CreditManager.DataAccess\bin\**" />
+	  <AndroidResource Remove="CreditManager.DataAccess\obj\**" />
+	  <AndroidResource Remove="CreditManager.DataAccess\Platforms\**" />
+	  <AndroidResource Remove="CreditManager.DataAccess_\**" />
+	  <AndroidResource Remove="CreditManager.Entities\bin\**" />
+	  <AndroidResource Remove="CreditManager.Entities\obj\**" />
+	  <AndroidResource Remove="CreditManager.Entities\Platforms\**" />
+	  <AndroidResource Remove="CreditManager.Entities_\**" />
+	  <AndroidResource Remove="CreditManager.Utilities\bin\**" />
+	  <AndroidResource Remove="CreditManager.Utilities\obj\**" />
+	  <Compile Remove="CreditManager.DataAccess\bin\**" />
+	  <Compile Remove="CreditManager.DataAccess\obj\**" />
+	  <Compile Remove="CreditManager.DataAccess\Platforms\**" />
+	  <Compile Remove="CreditManager.DataAccess_\**" />
+	  <Compile Remove="CreditManager.Entities\bin\**" />
+	  <Compile Remove="CreditManager.Entities\obj\**" />
+	  <Compile Remove="CreditManager.Entities\Platforms\**" />
+	  <Compile Remove="CreditManager.Entities_\**" />
+	  <Compile Remove="CreditManager.Utilities\bin\**" />
+	  <Compile Remove="CreditManager.Utilities\obj\**" />
+	  <EmbeddedResource Remove="CreditManager.DataAccess\bin\**" />
+	  <EmbeddedResource Remove="CreditManager.DataAccess\obj\**" />
+	  <EmbeddedResource Remove="CreditManager.DataAccess\Platforms\**" />
+	  <EmbeddedResource Remove="CreditManager.DataAccess_\**" />
+	  <EmbeddedResource Remove="CreditManager.Entities\bin\**" />
+	  <EmbeddedResource Remove="CreditManager.Entities\obj\**" />
+	  <EmbeddedResource Remove="CreditManager.Entities\Platforms\**" />
+	  <EmbeddedResource Remove="CreditManager.Entities_\**" />
+	  <EmbeddedResource Remove="CreditManager.Utilities\bin\**" />
+	  <EmbeddedResource Remove="CreditManager.Utilities\obj\**" />
+	  <MauiCss Remove="CreditManager.DataAccess\bin\**" />
+	  <MauiCss Remove="CreditManager.DataAccess\obj\**" />
+	  <MauiCss Remove="CreditManager.DataAccess\Platforms\**" />
+	  <MauiCss Remove="CreditManager.DataAccess_\**" />
+	  <MauiCss Remove="CreditManager.Entities\bin\**" />
+	  <MauiCss Remove="CreditManager.Entities\obj\**" />
+	  <MauiCss Remove="CreditManager.Entities\Platforms\**" />
+	  <MauiCss Remove="CreditManager.Entities_\**" />
+	  <MauiCss Remove="CreditManager.Utilities\bin\**" />
+	  <MauiCss Remove="CreditManager.Utilities\obj\**" />
+	  <MauiXaml Remove="CreditManager.DataAccess\bin\**" />
+	  <MauiXaml Remove="CreditManager.DataAccess\obj\**" />
+	  <MauiXaml Remove="CreditManager.DataAccess\Platforms\**" />
+	  <MauiXaml Remove="CreditManager.DataAccess_\**" />
+	  <MauiXaml Remove="CreditManager.Entities\bin\**" />
+	  <MauiXaml Remove="CreditManager.Entities\obj\**" />
+	  <MauiXaml Remove="CreditManager.Entities\Platforms\**" />
+	  <MauiXaml Remove="CreditManager.Entities_\**" />
+	  <MauiXaml Remove="CreditManager.Utilities\bin\**" />
+	  <MauiXaml Remove="CreditManager.Utilities\obj\**" />
+	  <None Remove="CreditManager.DataAccess\bin\**" />
+	  <None Remove="CreditManager.DataAccess\obj\**" />
+	  <None Remove="CreditManager.DataAccess\Platforms\**" />
+	  <None Remove="CreditManager.DataAccess_\**" />
+	  <None Remove="CreditManager.Entities\bin\**" />
+	  <None Remove="CreditManager.Entities\obj\**" />
+	  <None Remove="CreditManager.Entities\Platforms\**" />
+	  <None Remove="CreditManager.Entities_\**" />
+	  <None Remove="CreditManager.Utilities\bin\**" />
+	  <None Remove="CreditManager.Utilities\obj\**" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="ClosedXML" Version="0.105.0" />
+		<PackageReference Include="CommunityToolkit.Maui" Version="12.2.0" />
+		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
+		<PackageReference Include="ExcelDataReader" Version="3.7.0" />
+		<PackageReference Include="ExcelDataReader.DataSet" Version="3.7.0" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="9.0.8" />
+		<PackageReference Include="Microsoft.Maui.Controls" Version="9.0.90" />	
+		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="9.0.0" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Compile Update="Views\Credito\CreditoWeekPage.xaml.cs">
+	    <DependentUpon>CreditoWeekPage.xaml</DependentUpon>
+	  </Compile>
+	  <Compile Update="Views\Pago\PagoPayPage.xaml.cs">
+	    <DependentUpon>PagoPayPage.xaml</DependentUpon>
+	  </Compile>
+	</ItemGroup>
+
+	<ItemGroup>
+	  <MauiFont Update="Resources\Fonts\MaterialIcons-Regular.ttf">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </MauiFont>
+	</ItemGroup>
+
+	<ItemGroup>
+	  <MauiXaml Update="Views\Cliente\ClienteDetailsPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Views\Cliente\ClienteEditPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Views\Cliente\ClienteFormPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Views\Cliente\ClientePage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Views\Configuracion\DataManagementPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Views\Configuracion\UserConfigPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Views\Configuracion\UserPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Views\Credito\CreditoCurrentPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Views\Credito\CreditoFormPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Views\Credito\CreditoRecordPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Views\LoginPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Views\Pago\PagoPaymentPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Views\Pago\PagoPayPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	</ItemGroup>
+
+</Project>

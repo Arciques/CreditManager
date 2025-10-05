@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<toolkit:Popup xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+               xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+               xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+               xmlns:vm="clr-namespace:CreditManager.ViewModels"
+               x:Class="CreditManager.Views.Cliente.ClienteEditPage">
+
+
+    <Frame WidthRequest="500"
+       HeightRequest="500"
+       BackgroundColor="White"
+       CornerRadius="20"
+       Padding="20"
+       VerticalOptions="Center"
+       HorizontalOptions="Center"
+       HasShadow="True">
+        <ScrollView>
+            <Grid RowSpacing="10" ColumnSpacing="10">
+                <!-- Define dos columnas -->
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Título ocupando las dos columnas -->
+                <VerticalStackLayout Grid.Row="0" Grid.ColumnSpan="2" Spacing="2">
+                    <Label Text="Detalles del Cliente"
+                       FontSize="20"
+                       FontAttributes="Bold"
+                       TextColor="Black"
+                       HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Row="1" Grid.Column="0" Spacing="2">
+                    <Label Text="Nombre" FontSize="12" TextColor="Gray"/>
+                    <Entry Placeholder="Nombre(s)" Text="{Binding Nombre}" TextColor="Black" TextChanged="Name_TextChanged"/>
+                    <Entry Placeholder="Apellido Paterno)" Text="{Binding ApellidoPaterno}" TextColor="Black" TextChanged="Name_TextChanged"/>
+                    <Entry Placeholder="Apellido Materno" Text="{Binding ApellidoMaterno}" TextColor="Black" TextChanged="Name_TextChanged"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Row="1" Grid.Column="1" Spacing="2">
+                    <Label Text="Correo" FontSize="12" TextColor="Gray"/>
+                    <Entry Placeholder="Correo" Text="{Binding Correo}" TextColor="Black"/>
+                    <Label Text="RFC" FontSize="12" TextColor="Gray"/>
+                    <Entry Placeholder="RFC" Text="{Binding Rfc}" TextColor="Black" TextChanged="RfcEntry_TextChanged" MaxLength="13"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout  Grid.Row="2" Grid.Column="0" Spacing="2">
+                    <Label Text="CURP" FontSize="12" TextColor="Gray"/>
+                    <Entry Placeholder="CURP" Text="{Binding Curp}" TextColor="Black" TextChanged="CurpEntry_TextChanged" MaxLength="18"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout  Grid.Row="2" Grid.Column="1" Spacing="2">
+                    <Label Text="Telefono" FontSize="12" TextColor="Gray"/>
+                    <Entry Placeholder="Teléfono" Text="{Binding Telefono}" TextColor="Black"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Row="3" Grid.Column="0" Spacing="2">
+                    <Label Text="Calle" FontSize="12" TextColor="Gray"/>
+                    <Entry Placeholder="Calle" Text="{Binding Calle}" TextColor="Black"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Row="3" Grid.Column="1" Spacing="2">
+                    <Label Text="Número Exterior" FontSize="12" TextColor="Gray"/>
+                    <Entry Placeholder="Número Exterior" Text="{Binding NumeroExterior}" TextColor="Black"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Row="4" Grid.Column="0" Spacing="2">
+                    <Label Text="Número Interior" FontSize="12" TextColor="Gray"/>
+                    <Entry Placeholder="Número Interior" Text="{Binding NumeroInterior}" TextColor="Black"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Row="4" Grid.Column="1" Spacing="2">
+                    <Label Text="Código Postal" FontSize="12" TextColor="Gray"/>
+                    <Entry Placeholder="Código Postal" Text="{Binding CodigoPostal}" TextColor="Black"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Row="5" Grid.Column="0" Spacing="2">
+                    <Label Text="Colonia" FontSize="12" TextColor="Gray"/>
+                    <Entry Placeholder="Colonia" Text="{Binding Colonia}" TextColor="Black" TextChanged="Name_TextChanged"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Row="5" Grid.Column="1" Spacing="2">
+                    <Label Text="Ciudad" FontSize="12" TextColor="Gray"/>
+                    <Entry Placeholder="Ciudad" Text="{Binding Ciudad}" TextColor="Black" TextChanged="Name_TextChanged"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Row="6" Grid.Column="0" Spacing="2">
+                    <Label Text="Estado" FontSize="12" TextColor="Gray"/>
+                    <Entry Placeholder="Estado" Text="{Binding Estado}" TextColor="Black" TextChanged="Name_TextChanged"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Row="6" Grid.Column="1" Spacing="2">
+                    <Label Text="Activo" FontSize="12" TextColor="Gray"/>
+                    <CheckBox IsChecked="{Binding Activo}" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Row="7" Grid.Column="0" Grid.ColumnSpan="2" Spacing="2">
+                    <Label Text="Observaciones" FontSize="12" TextColor="Gray"/>
+                    <Editor Placeholder="Observaciones (maximo 100 caracteres)." Text="{Binding Observacion, Mode=TwoWay}" TextColor="Black" AutoSize="TextChanges" HeightRequest="100"  MaxLength="100" />
+                </VerticalStackLayout>
+                
+
+                <Button Text="Guardar Cambios"
+                        BackgroundColor="DodgerBlue"
+                        TextColor="White"
+                        Grid.Row="9" Grid.Column="0"
+                        Command="{Binding GuardarCambiosClienteCommand}"/>
+
+                <Button Text="Cancelar"    Clicked="OnCancelarClicked"
+                        BackgroundColor="LightGray"
+                        Grid.Row="9" Grid.Column="1"/>
+            </Grid>
+        </ScrollView>
+    </Frame>
+</toolkit:Popup>

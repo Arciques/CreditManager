@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<toolkit:Popup xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+               xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+               xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+               xmlns:vm="clr-namespace:CreditManager.ViewModels.Pago"
+               x:Class="CreditManager.Views.Pago.PagoPayPage">
+
+
+    <Frame WidthRequest="500"
+       HeightRequest="500"
+       BackgroundColor="White"
+       CornerRadius="20"
+       Padding="20"
+       VerticalOptions="Center"
+       HorizontalOptions="Center"
+       HasShadow="True">
+        <ScrollView>
+            <Grid RowSpacing="10" ColumnSpacing="10">
+                <!-- Define dos columnas -->
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Título ocupando las dos columnas -->
+                <VerticalStackLayout Grid.Row="0" Grid.ColumnSpan="2" Spacing="2">
+                    <Label Text="Detalles del Pago"
+                       FontSize="20"
+                       FontAttributes="Bold"
+                       TextColor="Black"
+                       HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout  Grid.Row="1" Grid.Column="0" Spacing="2">
+                    <Label Text="CreditoID" FontSize="12" TextColor="Gray"/>
+                    <Entry Placeholder="CreditoID" Text="{Binding CreditoID}" TextColor="Black" IsReadOnly="True"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Row="1" Grid.Column="1" Spacing="2">
+                    <Label Text="Estatus" FontSize="12" TextColor="Gray"/>
+                    <Entry Placeholder="Estatus" Text="{Binding Estatus}" TextColor="Black" IsReadOnly="True"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout  Grid.Row="2" Grid.Column="0" Spacing="2">
+                    <Label Text="Fecha Compromiso" FontSize="12" TextColor="Gray"/>
+                    <DatePicker Date="{Binding FechaCompromiso}" Format="dd/MM/yyyy" BackgroundColor="LightGray" TextColor="Black" IsEnabled="False"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout  Grid.Row="2" Grid.Column="1" Spacing="2">
+                    <Label Text="Fecha Pago" FontSize="12" TextColor="Gray"/>
+                    <DatePicker Date="{Binding FechaPago}" Format="dd/MM/yyyy" BackgroundColor="LightGray" TextColor="Black"/>
+                </VerticalStackLayout>
+                
+                <VerticalStackLayout  Grid.Row="3" Grid.Column="0" Spacing="2">
+                    <Label Text="Monto Requerido" FontSize="12" TextColor="Gray"/>
+                    <Entry Placeholder="Monto Requerido" Text="{Binding Monto}" TextColor="Black" IsReadOnly="True" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Row="3" Grid.Column="1" Spacing="2">
+                    <Label Text="Número de Cuota" FontSize="12" TextColor="Gray"/>
+                    <Entry Placeholder="Número de Cuota" Text="{Binding NumCuota}" TextColor="Black" IsReadOnly="True"/>
+                </VerticalStackLayout>
+
+                <Button Text="Confirmar"
+                        BackgroundColor="DodgerBlue"
+                        TextColor="White"
+                        Grid.Row="9" Grid.Column="0"
+                        Command="{Binding RegistrarPagoCommand}"/>
+
+                <Button Text="Cancelar"    Clicked="OnCancelarClicked"
+                        BackgroundColor="LightGray"
+                        Grid.Row="9" Grid.Column="1"/>
+            </Grid>
+        </ScrollView>
+    </Frame>
+</toolkit:Popup>
